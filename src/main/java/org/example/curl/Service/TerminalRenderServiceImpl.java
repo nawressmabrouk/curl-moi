@@ -56,7 +56,7 @@ public class TerminalRenderServiceImpl implements TerminalRenderService {
         output.append(line());
 
         List<TerminalCommand> commands =
-                terminalCommandRepository.findByApplication_Id(application.getId());
+                terminalCommandRepository.findByApplication_IdOrderByPathAsc(application.getId());
 
         for (TerminalCommand command : commands) {
             if (command.isActive()) {
@@ -106,7 +106,7 @@ public class TerminalRenderServiceImpl implements TerminalRenderService {
         output.append(line());
 
         List<TerminalCommand> commands =
-                terminalCommandRepository.findByApplication_Id(application.getId());
+                terminalCommandRepository.findByApplication_IdOrderByPathAsc(application.getId());
 
         for (TerminalCommand command : commands) {
 
